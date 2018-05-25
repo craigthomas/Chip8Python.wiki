@@ -14,8 +14,9 @@
   * [Screen Scale](#scale)
   * [Execution Delay](#delay)
   * [Keyboard Keys](#keys)
+* [Virtual Hardware](#hardware)
 * [CHIP-8 Instruction Set](#instructions)
-* Resources
+* [Resources](#resources)
 
 ## What is a CHIP-8? <a name="what"></a>
 
@@ -107,7 +108,20 @@ The file `chip8/config.py` contains several variables that can be changed to cus
 
 The default configuration of the emulator will map the keypad numeric keys 0-9 to the keys 0-9, and the keyboard keys a-f onto A-F. If you wish to configure a different key-mapping, simply change the variable to reflect the mapping that you want. 
 
-## Instruction Set
+## Virtual Hardware <a name="hardware"></a>
+
+The CHIP-8 emulator is composed of the following hardware:
+
+* 16 8-bit registers `V0` - `VF`
+* 1 16-bit index register
+* 1 16-bit stack pointer register
+* 1 8-bit sound timer register (buzzes when register value is 0)
+* 1 8-bit delay timer register
+* 1 16-bit program counter register
+* 4K of RAM
+* 64 x 32 pixel screen size
+
+## Instruction Set <a name="instructions"></a>
 
 The first hex digit of the instruction usually provides a hint at what major operation is about to occur. The next three hex digits encode numeric information, or the registers that the operations work on. Here is a mostly complete set of Chip 8 instructions:
 
@@ -124,21 +138,23 @@ The first hex digit of the instruction usually provides a hint at what major ope
 * `8st1` - Perform logical OR on register `s` and `t` and store in `t`
 * `8st2` - Perform logical AND on register `s` and `t` and store in `t`
 * `8st3` - Perform logical XOR on register `s` and `t` and store in `t`
-8st4 - Add s to t and store in s - register F set on carry
-8st5 - Subtract s from t and store in s - register F set on !borrow
-8s06 - Shift bits in register s 1 bit to the right - bit 0 shifts to register F
-8s0E - Shift bits in register s 1 bit to the left - bit 7 shifts to register F
-9st0 - Skip next instruction if register s not equal register t
-Annn - Load index with value nnn
-Bnnn - Jump to address nnn + index
-Ctnn - Generate random number between 0 and nn and store in t
-Dstn - Draw n byte sprite at x location reg s, y location reg t
-Ft07 - Move delay timer value into register t
-Ft0A - Wait for keypress and store in register t
-Fs15 - Load delay timer with value in register s
-Fs18 - Load sound timer with value in register s
-Fs1E - Add value in register s to index
-Fs29 - Load index with sprite from register s
-Fs33 - Store the binary coded decimal value of register s at index
-Fs55 - Store the values of register s registers at index
-Fs65 - Read back the stored values at index into registers
+* `8st4` - Add `s` to `t` and store in `s` - register `F` set on carry
+* `8st5` - Subtract `s` from `t` and store in `s` - register `F` set on !borrow
+* `8s06` - Shift bits in register `s` 1 bit to the right - bit 0 shifts to register `F`
+* `8s0E` - Shift bits in register `s` 1 bit to the left - bit 7 shifts to register `F`
+* `9st0` - Skip next instruction if register `s` not equal register `t`
+* `Annn` - Load `index` register with value `nnn`
+* `Bnnn` - Jump to address `nnn` + `index`
+* `Ctnn` - Generate random number between 0 and `nn` and store in `t`
+* `Dstn` - Draw `n` byte sprite at `x` location reg `s`, `y` location reg `t`
+* `Ft07` - Move delay timer value into register `t`
+* `Ft0A` - Wait for keypress and store in register `t`
+* `Fs15` - Load delay timer with value in register `s`
+* `Fs18` - Load sound timer with value in register `s`
+* `Fs1E` - Add value in register `s` to `index`
+* `Fs29` - Load `index` with sprite from register `s`
+* `Fs33` - Store the binary coded decimal value of register `s` at `index`
+* `Fs55` - Store the values of register `s` registers at `index`
+* `Fs65` - Read back the stored values at `index` into registers
+
+## Resources <a name="resources"></a>
