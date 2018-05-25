@@ -24,13 +24,18 @@ CHIP-8 is an interpreted language, not an actual hardware device. The whole poin
 
 What makes writing a CHIP-8 emulator a good learning project is it's simplicity. There are roughly 40 instructions, each of which is composed of 2 bytes. Compared to other architectures, the CHIP-8 has only a single addressing mode (inherent), a simple memory structure, and straightforward I/O routines. There is also a wealth of knowledge readily available about the CHIP-8, and many other implementations of it available for reference if you need to know how something should work.
 
-## Installation Instructions<a name="installation_instructions"></a>
+## Installation Instructions <a name="installation_instructions"></a>
 
-In general, the emulator should run properly on any machine where Python 2.7+ and PIP are available. See the notes below for platform specific instructions.
+Copy the source files to a directory of your choice. In addition to the source, you will need the following required software packages:
+
+* Python 2.7
+* [pygame](https://www.pygame.org/news)
+
+I strongly recommend creating a virtual environment using the [virtualenv](https://virtualenv.pypa.io/en/stable/) builder as well as the [virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/) tools. With these tools, you can easily create a virtual sandbox to install `pygame` and run the emulator in, without touching your master Python environment.
+
+See the notes below for platform specific instructions.
 
 ### Ubuntu <a name="ubuntu"></a>
-
-The installation under Ubuntu requires several different steps:
 
 1. Install SDL libraries. The SDL (Simple DirectMedia Layer) libraries are used by PyGame to draw images on the screen. Several other dependencies are needed by SDL in order to install PyGame. To install the required SDL libraries (plus dependencies) from the command-line:
 
@@ -46,7 +51,7 @@ The installation under Ubuntu requires several different steps:
     sudo apt-get install mercurial
     ```
 
-3. Install PIP. The pip package manager is used for managing Python packages. To install pip from the command-line:
+3. Install PIP. The `pip` package manager is used for managing Python packages. To install `pip` from the command-line:
 
     ```
     sudo apt-get install wget
@@ -75,6 +80,20 @@ The installation under Ubuntu requires several different steps:
 
 ### Cygwin <a name="cygwin"></a>
 
+1. Install PyGame binaries. Download and install the binaries from the PyGame website at https://www.pygame.org/download.shtml
+
+2. Install Python and Git for Cygwin. Refer to the Cygwin installation instructions for details. Alternatively, use `apt-cyg` to install:
+
+    ```
+    apt-cyg install python git
+    ```
+
+4. Clone or download the project:
+
+    ```
+    git clone https://github.com/craigthomas/Chip8Python
+    ```
+    
 ## Running
 
 ### Basic Usage <a name="basic"></a>
