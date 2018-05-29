@@ -7,7 +7,6 @@
 * [What is a CHIP-8?](#what)
 * [Installation Instructions](#installation_instructions)
   * [Ubuntu](#ubuntu)
-  * [Cygwin](#cygwin)
   * Windows
 * [Running the Emulator](#running)
   * [Basic Usage](#basic)
@@ -78,22 +77,6 @@ See the notes below for platform specific instructions.
     pip install -r requirements.txt
     ```
 
-### Cygwin <a name="cygwin"></a>
-
-1. Install PyGame binaries. Download and install the binaries from the PyGame website at https://www.pygame.org/download.shtml
-
-2. Install Python and Git for Cygwin. Refer to the Cygwin installation instructions for details. Alternatively, use `apt-cyg` to install:
-
-    ```
-    apt-cyg install python git
-    ```
-
-4. Clone or download the project:
-
-    ```
-    git clone https://github.com/craigthomas/Chip8Python
-    ```
-    
 ## Running
 
 ### Basic Usage <a name="basic"></a>
@@ -177,3 +160,12 @@ The first hex digit of the instruction usually provides a hint at what major ope
 * `Fs65` - Read back the stored values at `index` into registers
 
 ## Resources <a name="resources"></a>
+
+* My CHIP-8 Emulator blog posts:
+  * [Writing a Chip 8 Emulator (Part 1)](http://www.craigthomas.ca/blog/2014/06/21/writing-a-chip-8-emulator-part-1/)
+  * [Writing a Chip 8 Emulator (Part 2)](http://www.craigthomas.ca/blog/2014/07/17/writing-a-chip-8-emulator-part-2/)
+  * [Writing a Chip 8 Emulator – DRAW command (Part 3)](http://www.craigthomas.ca/blog/2015/02/19/writing-a-chip-8-emulator-draw-command-part-3/)
+  * [Writing a Chip 8 Emulator – Built In Font Set (Part 4)](http://www.craigthomas.ca/blog/2017/10/15/writing-a-chip-8-emulator-built-in-font-set-part-4/)
+* [How to write an emulator (CHIP-8 interpreter)](http://www.multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/)
+* [Cowgod's CHIP-8 Technical Reference](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM)
+* [Mastering CHIP-8](http://mattmik.com/files/chip8/mastering/chip8.html)
