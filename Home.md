@@ -7,7 +7,7 @@
 * [What is a CHIP-8?](#what)
 * [Installation Instructions](#installation_instructions)
   * [Ubuntu](#ubuntu)
-  * Windows
+  * [Windows](#windows)
 * [Running the Emulator](#running)
   * [Basic Usage](#basic)
   * [Screen Scale](#scale)
@@ -44,13 +44,7 @@ See the notes below for platform specific instructions.
     libportmidi-dev python-dev
     ```
 
-2. Install Mercurial. The `hg` command-line tool is required when using `pip` (see next step) to install the requirements for the project. To install Mercurial from the command-line:
-
-    ```
-    sudo apt-get install mercurial
-    ```
-
-3. Install PIP. The `pip` package manager is used for managing Python packages. To install `pip` from the command-line:
+2. Install PIP. The `pip` package manager is used for managing Python packages. To install `pip` from the command-line:
 
     ```
     sudo apt-get install wget
@@ -58,7 +52,7 @@ See the notes below for platform specific instructions.
     sudo python ./get-pip.py
     ```
 
-4. Alternatively, `pip` may be distributed by Ubuntu's package manager. You can try:
+3. Alternatively, `pip` may be distributed by Ubuntu's package manager. You can try:
 
     ```
     sudo apt-get install pip
@@ -77,6 +71,37 @@ See the notes below for platform specific instructions.
     pip install -r requirements.txt
     ```
 
+### Windows <a name="windows"></a>
+
+1. Download and install [Python 2.7.15 for Windows](https://www.python.org/downloads/release/python-2715/). Make sure that `pip` and `Add python.exe to Path` options are checked when performing the installation.
+
+2. (*Optional*) Install virtual environment support for Python. Run the following commands in a command prompt window:
+
+    ```
+    pip install virtualenv
+    pip install virtualenvwrapper-win
+    ```
+
+3. (*Optional*) Using virtual environment support, create a new environment for the Chip 8 emulator. Run the following commands in a command prompt window:
+
+    ```
+    mkvirtualenv chip8
+    ```
+
+4. Install [Git for Windows](https://git-scm.com/download/win).
+
+5. Clone (or download) the source files from GitHub. Run the following commands in a command prompt window:
+
+    ```
+    git clone https://github.com/craigthomas/Chip8Python.git
+    ```
+
+6. Install the requirements for the project. Run the following commands in a command prompt window:
+
+    ```
+    pip install -r requirements.txt
+    ```
+
 ## Running
 
 ### Basic Usage <a name="basic"></a>
@@ -85,7 +110,9 @@ The command-line interface requires a single argument, which is the full path to
 
     python chip8/yac8e.py /path/to/rom/filename
 
-This will start the emulator with the specified ROM.
+This will start the emulator with the specified ROM. Note that if you created a virtual environment as detailed above, you will need to `workon` that environment before starting the emulator:
+
+    workon chip8
 
 ### Screen Scale <a name="scale"></a>
 
