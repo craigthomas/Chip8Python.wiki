@@ -96,7 +96,7 @@ See the notes below for platform specific instructions.
     git clone https://github.com/craigthomas/Chip8Python.git
     ```
 
-6. Install the requirements for the project. Run the following commands in a command prompt window:
+6. Install the requirements for the project. Run the following commands in a command prompt window in the directory where you cloned or downloaded the source files:
 
     ```
     pip install -r requirements.txt
@@ -106,7 +106,7 @@ See the notes below for platform specific instructions.
 
 ### Basic Usage <a name="basic"></a>
 
-The command-line interface requires a single argument, which is the full path to a Chip 8 ROM:
+The command-line interface requires a single argument, which is the full path to a Chip 8 ROM. Run the following command in the directory where you cloned or downloaded the source files:
 
     python chip8/yac8e.py /path/to/rom/filename
 
