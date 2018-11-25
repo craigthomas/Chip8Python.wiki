@@ -217,6 +217,8 @@ The first hex digit of the instruction usually provides a hint at what major ope
   * [Writing a Chip 8 Emulator (Part 2)](http://www.craigthomas.ca/blog/2014/07/17/writing-a-chip-8-emulator-part-2/)
   * [Writing a Chip 8 Emulator – DRAW command (Part 3)](http://www.craigthomas.ca/blog/2015/02/19/writing-a-chip-8-emulator-draw-command-part-3/)
   * [Writing a Chip 8 Emulator – Built In Font Set (Part 4)](http://www.craigthomas.ca/blog/2017/10/15/writing-a-chip-8-emulator-built-in-font-set-part-4/)
+  * [Writing a Chip 8 Emulator - Instruction Set (Part 5)](http://craigthomas.ca/blog/2018/09/07/writing-a-chip-8-emulator-instruction-set-part-5/)
+* My [Chip 8 Assembler](https://github.com/craigthomas/Chip8Assembler)
 * [How to write an emulator (CHIP-8 interpreter)](http://www.multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/)
 * [Cowgod's CHIP-8 Technical Reference](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM)
 * [Mastering CHIP-8](http://mattmik.com/files/chip8/mastering/chip8.html)
