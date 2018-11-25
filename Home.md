@@ -47,25 +47,47 @@ See the notes below for platform specific instructions.
 2. Install PIP. The `pip` package manager is used for managing Python packages. To install `pip` from the command-line:
 
     ```
-    sudo apt-get install wget
-    wget https://bootstrap.pypa.io/get-pip.py
-    sudo python ./get-pip.py
+    sudo apt-get install python-pip
     ```
 
-3. Alternatively, `pip` may be distributed by Ubuntu's package manager. You can try:
+3. (*Optional*) Install virtual environment support for Python:
+
+    1. Install virtual environment support:
 
     ```
-    sudo apt-get install pip
+    pip install virtualenv
+    pip install virtualenvwrapper
     ```
 
-4. Clone (or download) the Chip 8 emulator project:
+    2. First you must update your `.bashrc` file in the your home directory and add a few lines to the bottom of that file:
+
+    ```
+    cat >> ~/.bashrc << EOF
+    export WORKON_HOME=$HOME/.virtualenvs
+    source /usr/local/bin/virtualenvwrapper.sh
+    EOF
+    ```
+
+    3. Next you must source the `.bashrc` file:
+
+    ```
+    source ~/.bashrc
+    ```
+
+    4. Finally you can create the environment:
+
+    ```
+    mkvirtualenv chip8
+    ```
+
+5. Clone (or download) the Chip 8 emulator project:
 
     ```
     sudo apt-get install git
-    git clone git@github.com:craigthomas/Chip8Python.git
+    git clone https://github.com/craigthomas/Chip8Python.git
     ```
 
-5. Install the requirements from the project:
+6. Install the requirements from the project:
 
     ```
     pip install -r requirements.txt
@@ -75,14 +97,16 @@ See the notes below for platform specific instructions.
 
 1. Download and install [Python 2.7.15 for Windows](https://www.python.org/downloads/release/python-2715/). Make sure that `pip` and `Add python.exe to Path` options are checked when performing the installation.
 
-2. (*Optional*) Install virtual environment support for Python. Run the following commands in a command prompt window:
+2. (*Optional*) Install virtual environment support for Python. Run the following commands from a command prompt:
+
+    1. Install the virtual environment wrapper:
 
     ```
     pip install virtualenv
     pip install virtualenvwrapper-win
     ```
 
-3. (*Optional*) Using virtual environment support, create a new environment for the Chip 8 emulator. Run the following commands in a command prompt window:
+    2. Create a new environment for the Chip 8 emulator:
 
     ```
     mkvirtualenv chip8
